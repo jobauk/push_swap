@@ -6,13 +6,12 @@
 /*   By: jaukes <jaukes@student.codam.nl>             +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/10/27 23:26:42 by jaukes        #+#    #+#                 */
-/*   Updated: 2026/11/27 13:07:09 by jaukes        ########   odam.nl         */
+/*   Updated: 2026/11/30 16:04:44 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include "stack.h"
-#include "ft_printf.h"
 #include "sort.h"
 #include <stdio.h>
 #include <unistd.h>
