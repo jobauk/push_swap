@@ -6,13 +6,14 @@
 /*   By: jaukes <jaukes@student.codam.nl>             +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/10/28 17:44:30 by jaukes        #+#    #+#                 */
-/*   Updated: 2026/11/17 14:13:39 by jaukes        ########   odam.nl         */
+/*   Updated: 2026/11/30 15:40:37 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef STACK_H
 # define STACK_H
 
+# include "push_swap.h"
 # include <stddef.h>
 
 typedef struct s_stack
@@ -31,22 +32,22 @@ int		stack_at(t_stack *stack, size_t idx);
 int		*stack_at_mut(t_stack *stack, size_t idx);
 
 // rotate
-int		rotatea(t_stack *a);
-int		rotateb(t_stack *b);
-int		rotate_all(t_stack *a, t_stack *b);
+int		rotatea(t_context *ctx);
+int		rotateb(t_context *ctx);
+int		rotate_all(t_context *ctx);
 
 // reverse rotate
-int		reverse_rotatea(t_stack *a);
-int		reverse_rotateb(t_stack *b);
-int		reverse_rotate_all(t_stack *a, t_stack *b);
+int		reverse_rotatea(t_context *ctx);
+int		reverse_rotateb(t_context *ctx);
+int		reverse_rotate_all(t_context *ctx);
 
 // push
-int		pusha(t_stack *a, t_stack *b);
-int		pushb(t_stack *a, t_stack *b);
+int		pusha(t_context *ctx);
+int		pushb(t_context *ctx);
 
 // swap
-int		swapa(t_stack *a);
-int		swapb(t_stack *b);
-int		swap_all(t_stack *a, t_stack *b);
+int		swapa(t_context *ctx);
+int		swapb(t_context *ctx);
+int		swap_all(t_context *ctx);
 
 #endif

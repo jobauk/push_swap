@@ -6,7 +6,7 @@
 /*   By: kivan-ei <kivan-ei@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/10/29 15:24:12 by kivan-ei      #+#    #+#                 */
-/*   Updated: 2026/11/24 14:56:55 by jaukes        ########   odam.nl         */
+/*   Updated: 2026/11/30 15:49:57 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,20 +25,36 @@ static int	stack_swap(t_stack *stack)
 	return (1);
 }
 
-int	swapa(t_stack *a)
+int	swapa(t_context *ctx)
 {
-	ft_printf("sa\n");
-	return (stack_swap(a));
+	int	ret;
+
+	ret = stack_swap(ctx->a);
+	if (ret)
+		ft_printf("sa\n");
+	ctx->bench->sa_ops += ret;
+	return (ret);
 }
 
-int	swapb(t_stack *b)
+int	swapb(t_context *ctx)
 {
-	ft_printf("sb\n");
-	return (stack_swap(b));
+	int	ret;
+
+	ret = stack_swap(ctx->b);
+	if (ret)
+		ft_printf("sb\n");
+	ctx->bench->sb_ops += ret;
+	return (ret);
 }
 
-int	swap_all(t_stack *a, t_stack *b)
+int	swap_all(t_context *ctx)
 {
-	ft_printf("ss\n");
-	return (stack_swap(a) || stack_swap(b));
+	int	ret;
+
+	ret = stack_swap(ctx->a);
+	ret = stack_swap(ctx->b);
+	if (ret)
+		ft_printf("ss\n");
+	ctx->bench->ss_ops += ret;
+	return (ret);
 }

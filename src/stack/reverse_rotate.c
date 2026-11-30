@@ -6,7 +6,7 @@
 /*   By: kivan-ei <kivan-ei@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/10/29 15:25:43 by kivan-ei      #+#    #+#                 */
-/*   Updated: 2026/11/24 14:54:45 by jaukes        ########   odam.nl         */
+/*   Updated: 2026/11/30 15:46:34 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,20 +25,36 @@ int	stack_reverse_rotate(t_stack *stack)
 	return (1);
 }
 
-int	reverse_rotatea(t_stack *a)
+int	reverse_rotatea(t_context *ctx)
 {
-	ft_printf("rra\n");
-	return (stack_reverse_rotate(a));
+	int	ret;
+
+	ret = stack_reverse_rotate(ctx->a);
+	if (ret)
+		ft_printf("rra\n");
+	ctx->bench->ra_ops += ret;
+	return (ret);
 }
 
-int	reverse_rotateb(t_stack *b)
+int	reverse_rotateb(t_context *ctx)
 {
-	ft_printf("rrb\n");
-	return (stack_reverse_rotate(b));
+	int	ret;
+
+	ret = stack_reverse_rotate(ctx->b);
+	if (ret)
+		ft_printf("rrb\n");
+	ctx->bench->rb_ops += ret;
+	return (ret);
 }
 
-int	reverse_rotate_all(t_stack *a, t_stack *b)
+int	reverse_rotate_all(t_context *ctx)
 {
-	ft_printf("rrr\n");
-	return (stack_reverse_rotate(a) || stack_reverse_rotate(b));
+	int	ret;
+
+	ret = stack_reverse_rotate(ctx->a);
+	ret = stack_reverse_rotate(ctx->b);
+	if (ret)
+		ft_printf("rrr\n");
+	ctx->bench->rrr_ops += ret;
+	return (ret);
 }

@@ -6,7 +6,7 @@
 /*   By: kivan-ei <kivan-ei@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/10/29 15:25:49 by kivan-ei      #+#    #+#                 */
-/*   Updated: 2026/11/25 13:33:50 by jaukes        ########   odam.nl         */
+/*   Updated: 2026/11/30 15:47:47 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,20 +22,36 @@ int	stack_rotate(t_stack *stack)
 	return (1);
 }
 
-int	rotatea(t_stack *a)
+int	rotatea(t_context *ctx)
 {
-	ft_printf("ra\n");
-	return (stack_rotate(a));
+	int	ret;
+
+	ret = stack_rotate(ctx->a);
+	if (ret)
+		ft_printf("ra\n");
+	ctx->bench->ra_ops += ret;
+	return (ret);
 }
 
-int	rotateb(t_stack *b)
+int	rotateb(t_context *ctx)
 {
-	ft_printf("rb\n");
-	return (stack_rotate(b));
+	int	ret;
+
+	ret = stack_rotate(ctx->b);
+	if (ret)
+		ft_printf("rb\n");
+	ctx->bench->rb_ops += ret;
+	return (ret);
 }
 
-int	rotate_all(t_stack *a, t_stack *b)
+int	rotate_all(t_context *ctx)
 {
-	ft_printf("rr\n");
-	return (stack_rotate(a) || stack_rotate(b));
+	int	ret;
+
+	ret = stack_rotate(ctx->a);
+	ret = stack_rotate(ctx->b);
+	if (ret)
+		ft_printf("rr\n");
+	ctx->bench->rr_ops += ret;
+	return (ret);
 }

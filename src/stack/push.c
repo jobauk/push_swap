@@ -6,33 +6,44 @@
 /*   By: kivan-ei <kivan-ei@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/10/29 15:20:56 by kivan-ei      #+#    #+#                 */
-/*   Updated: 2026/11/24 14:55:27 by jaukes        ########   odam.nl         */
+/*   Updated: 2026/11/30 15:44:21 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
+#include "push_swap.h"
 #include "stack.h"
 
-static int	stack_push(t_stack *a, t_stack *b)
+static int	stack_push(t_stack *dest, t_stack *src)
 {
-	if (b->len == 0)
+	if (src->len == 0)
 		return (0);
-	a->start = (a->start + a->cap - 1) % a->cap;
-	*stack_at_mut(a, 0) = stack_at(b, 0);
-	b->start = (b->start + 1) % b->cap;
-	b->len--;
-	a->len++;
+	dest->start = (dest->start + dest->cap - 1) % dest->cap;
+	*stack_at_mut(dest, 0) = stack_at(src, 0);
+	src->start = (src->start + 1) % src->cap;
+	src->len--;
+	dest->len++;
 	return (1);
 }
 
-int	pusha(t_stack *a, t_stack *b)
+int	pusha(t_context *ctx)
 {
-	ft_printf("pa\n");
-	return (stack_push(a, b));
+	int	ret;
+
+	ret = stack_push(ctx->a, ctx->b);
+	if (ret)
+		ft_printf("pa\n");
+	ctx->bench->pa_ops += ret;
+	return (ret);
 }
 
-int	pushb(t_stack *a, t_stack *b)
+int	pushb(t_context *ctx)
 {
-	ft_printf("pb\n");
-	return (stack_push(b, a));
+	int	ret;
+
+	ret = stack_push(ctx->b, ctx->a);
+	if (ret)
+		ft_printf("pb\n");
+	ctx->bench->pb_ops += ret;
+	return (ret);
 }
