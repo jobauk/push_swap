@@ -6,11 +6,12 @@
 /*   By: kivan-ei <kivan-ei@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/17 14:12:48 by kivan-ei      #+#    #+#                 */
-/*   Updated: 2026/11/26 15:52:10 by kivan-ei      ########   odam.nl         */
+/*   Updated: 2026/11/30 15:52:15 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "sort.h"
+#include "stack.h"
 #include <stdio.h>
 
 static size_t	find_rank(t_stack *a, t_stack *b, int value)
@@ -57,11 +58,11 @@ static void	push_chunk(t_context *ctx, size_t low, size_t size)
 		rank = find_rank(ctx->a, ctx->b, stack_at(ctx->a, 0));
 		if (rank >= low && rank < low + size)
 		{
-			ctx->bench->pb_ops += pushb(ctx->a, ctx->b);
+			pushb(ctx);
 			remaining--;
 		}
 		else
-			ctx->bench->ra_ops += rotatea(ctx->a);
+			rotatea(ctx);
 	}
 }
 
@@ -72,14 +73,14 @@ static void	pull_max(t_context *ctx)
 	i = chunk_max(ctx, ctx->b->len);
 	if (i <= ctx->b->len / 2)
 		while (i--)
-			ctx->bench->rb_ops += rotateb(ctx->b);
+			rotateb(ctx);
 	else
 	{
 		i = ctx->b->len - i;
 		while (i--)
-			ctx->bench->rrb_ops += reverse_rotateb(ctx->b);
+			reverse_rotateb(ctx);
 	}
-	ctx->bench->pa_ops += pusha(ctx->a, ctx->b);
+	pusha(ctx);
 }
 
 void	sort_medium(t_context *ctx)
