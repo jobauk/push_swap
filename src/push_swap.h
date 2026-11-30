@@ -6,14 +6,14 @@
 /*   By: kivan-ei <kivan-ei@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/10/28 12:59:43 by kivan-ei      #+#    #+#                 */
-/*   Updated: 2026/11/30 15:40:33 by jaukes        ########   odam.nl         */
+/*   Updated: 2026/11/30 17:26:24 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-typedef struct s_stack	t_stack;
+# include "stack.h"
 
 typedef enum e_strategy
 {
@@ -50,9 +50,9 @@ typedef struct s_opts
 
 typedef struct s_context
 {
-	t_stack	*a;
-	t_stack	*b;
-	t_bench *bench;
+	t_stack	a;
+	t_stack	b;
+	t_bench	bench;
 }	t_context;
 
 int		ft_strtoi(const char *s, int *status);

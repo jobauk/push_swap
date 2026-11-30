@@ -6,12 +6,13 @@
 /*   By: kivan-ei <kivan-ei@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/10/29 15:25:49 by kivan-ei      #+#    #+#                 */
-/*   Updated: 2026/11/30 15:47:47 by jaukes        ########   odam.nl         */
+/*   Updated: 2026/11/30 17:24:20 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 #include "stack.h"
+#include "push_swap.h"
 
 int	stack_rotate(t_stack *stack)
 {
@@ -26,10 +27,10 @@ int	rotatea(t_context *ctx)
 {
 	int	ret;
 
-	ret = stack_rotate(ctx->a);
+	ret = stack_rotate(&ctx->a);
 	if (ret)
 		ft_printf("ra\n");
-	ctx->bench->ra_ops += ret;
+	ctx->bench.ra_ops += ret;
 	return (ret);
 }
 
@@ -37,10 +38,10 @@ int	rotateb(t_context *ctx)
 {
 	int	ret;
 
-	ret = stack_rotate(ctx->b);
+	ret = stack_rotate(&ctx->b);
 	if (ret)
 		ft_printf("rb\n");
-	ctx->bench->rb_ops += ret;
+	ctx->bench.rb_ops += ret;
 	return (ret);
 }
 
@@ -48,10 +49,10 @@ int	rotate_all(t_context *ctx)
 {
 	int	ret;
 
-	ret = stack_rotate(ctx->a);
-	ret = stack_rotate(ctx->b);
+	ret = stack_rotate(&ctx->a);
+	ret = stack_rotate(&ctx->b);
 	if (ret)
 		ft_printf("rr\n");
-	ctx->bench->rr_ops += ret;
+	ctx->bench.rr_ops += ret;
 	return (ret);
 }

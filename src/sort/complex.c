@@ -6,7 +6,7 @@
 /*   By: jaukes <jaukes@student.codam.nl>             +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/30 15:10:01 by jaukes        #+#    #+#                 */
-/*   Updated: 2026/11/30 16:06:29 by jaukes        ########   odam.nl         */
+/*   Updated: 2026/11/30 17:28:01 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ static void	sort_b(t_context *ctx, size_t n)
 
 	if (n < 2)
 		return ;
-	lowhigh(&low, &high, ctx->b, n);
+	lowhigh(&low, &high, &ctx->b, n);
 	if (low == high)
 		return ;
 	pivot = (low + high) / 2;
@@ -54,7 +54,7 @@ static void	sort_b(t_context *ctx, size_t n)
 	moved = 0;
 	while (i++ < n)
 	{
-		if (stack_at(ctx->b, 0) > pivot)
+		if (stack_at(&ctx->b, 0) > pivot)
 		{
 			pusha(ctx);
 			moved++;
@@ -83,7 +83,7 @@ static void	sort_a(t_context *ctx, size_t n)
 
 	if (n < 2)
 		return ;
-	lowhigh(&low, &high, ctx->a, n);
+	lowhigh(&low, &high, &ctx->a, n);
 	if (low == high)
 		return ;
 	pivot = (low + high) / 2;
@@ -91,7 +91,7 @@ static void	sort_a(t_context *ctx, size_t n)
 	moved = 0;
 	while (i++ < n)
 	{
-		if (stack_at(ctx->a, 0) <= pivot)
+		if (stack_at(&ctx->a, 0) <= pivot)
 		{
 			pushb(ctx);
 			moved++;
@@ -111,7 +111,7 @@ static void	sort_a(t_context *ctx, size_t n)
 
 void	sort_complex(t_context *ctx)
 {
-	print_stack(ctx->a);
-	sort_a(ctx, ctx->a->len);
-	print_stack(ctx->a);
+	print_stack(&ctx->a);
+	sort_a(ctx, ctx->a.len);
+	print_stack(&ctx->a);
 }

@@ -6,7 +6,7 @@
 /*   By: jaukes <jaukes@student.codam.nl>             +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/10/27 23:26:42 by jaukes        #+#    #+#                 */
-/*   Updated: 2026/11/30 16:04:44 by jaukes        ########   odam.nl         */
+/*   Updated: 2026/11/30 17:25:52 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ static double	compute_disorder(t_stack *stack)
 	size_t	j;
 	double	mistakes;
 	double	total;
-	
+
 	i = 0;
 	mistakes = 0;
 	total = 0;
@@ -58,15 +58,11 @@ void	print_stack(t_stack *stack)
 
 int	main(int argc, char *argv[])
 {
-	int		nflags;
-	t_bench	bench;
-	t_opts	opts;
-	t_stack	a;
-	t_stack	b;
-	t_context ctx;
+	int			nflags;
+	t_opts		opts;
+	t_context	ctx;
 
-	ctx = (t_context){.a = &a, .b = &b, .bench = &bench};
-	bench = (t_bench){0};
+	ctx = (t_context){0};
 	opts = (t_opts){0};
 	nflags = parse_flags(&opts, ++argv, --argc);
 	if (nflags == -1)
@@ -74,23 +70,23 @@ int	main(int argc, char *argv[])
 		write(STDERR_FILENO, "Error: invalid flag\n", 20);
 		return (1);
 	}
-	if (parse_stack(&a, &b, argv + nflags, argc - nflags) == -1)
+	if (parse_stack(&ctx.a, &ctx.b, argv + nflags, argc - nflags) == -1)
 	{
 		write(STDERR_FILENO, "Error: invalid sequence of numbers\n", 35);
-		stack_free(&a);
-		stack_free(&b);
+		stack_free(&ctx.a);
+		stack_free(&ctx.b);
 		return (1);
 	}
-	if (check_double(&a) == -1)
+	if (check_double(&ctx.a) == -1)
 	{
 		write(STDERR_FILENO, "Error: duplicate values\n", 24);
-		stack_free(&a);
-		stack_free(&b);
+		stack_free(&ctx.a);
+		stack_free(&ctx.b);
 		return (1);
 	}
-	bench.disorder = compute_disorder(&a);
-	bench.input_strat = opts.strat;
-	if (argc > 1 && bench.disorder > 0.0)
+	ctx.bench.disorder = compute_disorder(&ctx.a);
+	ctx.bench.input_strat = opts.strat;
+	if (argc > 1 && ctx.bench.disorder > 0.0)
 	{
 		if (opts.strat == S_NONE)
 			opts.strat = S_ADAPTIVE;
@@ -103,9 +99,9 @@ int	main(int argc, char *argv[])
 		else if (opts.strat == S_ADAPTIVE)
 			sort_adaptive(&ctx);
 	}
-	bench.real_strat = opts.strat;
+	ctx.bench.real_strat = opts.strat;
 	if (opts.is_bench)
-		print_bench_results(&bench);
-	stack_free(&a);
-	stack_free(&b);
+		print_bench_results(&ctx.bench);
+	stack_free(&ctx.a);
+	stack_free(&ctx.b);
 }

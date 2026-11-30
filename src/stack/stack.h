@@ -6,15 +6,16 @@
 /*   By: jaukes <jaukes@student.codam.nl>             +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/10/28 17:44:30 by jaukes        #+#    #+#                 */
-/*   Updated: 2026/11/30 15:40:37 by jaukes        ########   odam.nl         */
+/*   Updated: 2026/11/30 16:12:19 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef STACK_H
 # define STACK_H
 
-# include "push_swap.h"
 # include <stddef.h>
+
+typedef struct s_context	t_context;
 
 typedef struct s_stack
 {

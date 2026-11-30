@@ -6,7 +6,7 @@
 /*   By: kivan-ei <kivan-ei@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/19 15:49:01 by kivan-ei      #+#    #+#                 */
-/*   Updated: 2026/11/25 14:17:29 by jaukes        ########   odam.nl         */
+/*   Updated: 2026/11/30 16:10:41 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,8 +15,8 @@
 
 int	check_double(t_stack *a)
 {
-	size_t i;
-	size_t j;
+	size_t	i;
+	size_t	j;
 
 	j = 0;
 	while (j <= a->len)
@@ -25,7 +25,7 @@ int	check_double(t_stack *a)
 		while (i < a->len)
 		{
 			if (a->data[j] == a->data[i])
-				return (-1);	
+				return (-1);
 			i++;
 		}
 		j++;

@@ -6,7 +6,7 @@
 /*   By: kivan-ei <kivan-ei@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/17 14:12:48 by kivan-ei      #+#    #+#                 */
-/*   Updated: 2026/11/30 15:52:15 by jaukes        ########   odam.nl         */
+/*   Updated: 2026/11/30 17:26:46 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,9 +38,9 @@ static size_t	chunk_max(t_context *ctx, size_t chunk_size)
 
 	i = 0;
 	max = 0;
-	while (i < chunk_size && i < ctx->b->len)
+	while (i < chunk_size && i < ctx->b.len)
 	{
-		if (stack_at(ctx->b, i) > stack_at(ctx->b, max))
+		if (stack_at(&ctx->b, i) > stack_at(&ctx->b, max))
 			max = i;
 		i++;
 	}
@@ -53,9 +53,9 @@ static void	push_chunk(t_context *ctx, size_t low, size_t size)
 	size_t	rank;
 
 	remaining = size;
-	while (ctx->a->len && remaining)
+	while (ctx->a.len && remaining)
 	{
-		rank = find_rank(ctx->a, ctx->b, stack_at(ctx->a, 0));
+		rank = find_rank(&ctx->a, &ctx->b, stack_at(&ctx->a, 0));
 		if (rank >= low && rank < low + size)
 		{
 			pushb(ctx);
@@ -69,14 +69,14 @@ static void	push_chunk(t_context *ctx, size_t low, size_t size)
 static void	pull_max(t_context *ctx)
 {
 	size_t	i;
-	
-	i = chunk_max(ctx, ctx->b->len);
-	if (i <= ctx->b->len / 2)
+
+	i = chunk_max(ctx, ctx->b.len);
+	if (i <= ctx->b.len / 2)
 		while (i--)
 			rotateb(ctx);
 	else
 	{
-		i = ctx->b->len - i;
+		i = ctx->b.len - i;
 		while (i--)
 			reverse_rotateb(ctx);
 	}
@@ -89,15 +89,15 @@ void	sort_medium(t_context *ctx)
 	size_t	low;
 
 	chunk_size = 1;
-	while (chunk_size <= ctx->a->len / chunk_size)
+	while (chunk_size <= ctx->a.len / chunk_size)
 		chunk_size++;
 	chunk_size--;
 	low = 0;
-	while (ctx->a->len)
+	while (ctx->a.len)
 	{
 		push_chunk(ctx, low, chunk_size);
 		low += chunk_size;
 	}
-	while (ctx->b->len)
+	while (ctx->b.len)
 		pull_max(ctx);
 }
