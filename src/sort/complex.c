@@ -5,14 +5,14 @@
 /*                                                     +:+                    */
 /*   By: jaukes <jaukes@student.codam.nl>             +#+                     */
 /*                                                   +#+                      */
-/*   Created: 2026/11/12 13:47:22 by jaukes        #+#    #+#                 */
-/*   Updated: 2026/11/25 21:39:40 by jaukes        ########   odam.nl         */
+/*   Created: 2026/11/30 15:10:01 by jaukes        #+#    #+#                 */
+/*   Updated: 2026/11/30 16:06:29 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "sort.h"
+#include "push_swap.h"
 #include "stack.h"
-#include <stdio.h>
+#include <stddef.h>
 
 void	print_stack(t_stack *stack);
 
@@ -33,41 +33,46 @@ static void	lowhigh(int *lo, int *hi, t_stack *stack, size_t n)
 	}
 }
 
-typedef enum e_qsort_flag
-{
-	QSORT_FROMA = 1 << 0,
-	QSORT_ASC = 1 << 1,
-}	t_qsort_flag;
+static void	sort_a(t_context *ctx, size_t n);
 
-static size_t	partition(t_context *ctx, int pivot, size_t n, t_qsort_flag flags)
+static void	sort_b(t_context *ctx, size_t n)
 {
-	size_t	i;
+	int		low;
+	int		high;
+	int		pivot;
 	size_t	moved;
+	size_t	kept;
+	size_t	i;
 
+	if (n < 2)
+		return ;
+	lowhigh(&low, &high, ctx->b, n);
+	if (low == high)
+		return ;
+	pivot = (low + high) / 2;
 	i = 0;
 	moved = 0;
 	while (i++ < n)
 	{
-		if ((flags & QSORT_ASC && stack_at(ctx->a, 0) <= pivot)|| stack_at(ctx->a, 0) > pivot)
+		if (stack_at(ctx->b, 0) > pivot)
 		{
-			if (flags & QSORT_FROMA)
-				pushb(ctx->a, ctx->b);
-			else
-				pusha(ctx->a, ctx->b);
+			pusha(ctx);
 			moved++;
 		}
 		else
-		{
-			if (flags & QSORT_FROMA)
-				rotatea(ctx->a);
-			else
-				rotateb(ctx->a);
-		}
+			rotateb(ctx);
 	}
-	return (moved);
+	i = 0;
+	kept = n - moved;
+	while (i++ < kept)
+		reverse_rotateb(ctx);
+	sort_b(ctx, kept);
+	sort_a(ctx, moved);
+	while (moved--)
+		pushb(ctx);
 }
 
-static void	quick_sort(t_context *ctx, size_t n, t_qsort_flag flags)
+static void	sort_a(t_context *ctx, size_t n)
 {
 	int		low;
 	int		high;
@@ -82,18 +87,31 @@ static void	quick_sort(t_context *ctx, size_t n, t_qsort_flag flags)
 	if (low == high)
 		return ;
 	pivot = (low + high) / 2;
-	moved = partition(ctx, pivot, n, flags);
+	i = 0;
+	moved = 0;
+	while (i++ < n)
+	{
+		if (stack_at(ctx->a, 0) <= pivot)
+		{
+			pushb(ctx);
+			moved++;
+		}
+		else
+			rotatea(ctx);
+	}
 	i = 0;
 	kept = n - moved;
 	while (i++ < kept)
-		reverse_rotatea(ctx->a);
-	quick_sort(ctx, kept, flags);
-	quick_sort(ctx, moved, flags ^ (QSORT_ASC | QSORT_FROMA));
+		reverse_rotatea(ctx);
+	sort_a(ctx, kept);
+	sort_b(ctx, moved);
 	while (moved--)
-		pusha(ctx->a, ctx->b);
+		pusha(ctx);
 }
 
 void	sort_complex(t_context *ctx)
 {
-	quick_sort(ctx, ctx->a->len, QSORT_ASC | QSORT_FROMA);
+	print_stack(ctx->a);
+	sort_a(ctx, ctx->a->len);
+	print_stack(ctx->a);
 }
