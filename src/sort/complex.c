@@ -6,7 +6,7 @@
 /*   By: jaukes <jaukes@student.codam.nl>             +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/30 15:10:01 by jaukes        #+#    #+#                 */
-/*   Updated: 2026/12/01 15:09:48 by jaukes        ########   odam.nl         */
+/*   Updated: 2026/12/01 15:29:14 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ static void	sort_b(t_context *ctx, size_t n)
 {
 	int		low;
 	int		high;
-	int		pivot;
+	long long	pivot;
 	size_t	moved;
 	size_t	kept;
 	size_t	i;
@@ -49,7 +49,7 @@ static void	sort_b(t_context *ctx, size_t n)
 	lowhigh(&low, &high, &ctx->b, n);
 	if (low == high)
 		return ;
-	pivot = (low + high) / 2 - 1;
+	pivot = ((long long)low + (long long)high) / 2 - 1;
 	i = 0;
 	moved = 0;
 	while (i++ < n)
@@ -76,7 +76,7 @@ static void	sort_a(t_context *ctx, size_t n)
 {
 	int		low;
 	int		high;
-	int		pivot;
+	long long		pivot;
 	size_t	moved;
 	size_t	kept;
 	size_t	i;
@@ -86,7 +86,7 @@ static void	sort_a(t_context *ctx, size_t n)
 	lowhigh(&low, &high, &ctx->a, n);
 	if (low == high)
 		return ;
-	pivot = (low + high) / 2;
+	pivot = ((long long)low + (long long)high) / 2 - 1;
 	i = 0;
 	moved = 0;
 	while (i++ < n)
