@@ -6,7 +6,7 @@
 /*   By: jaukes <jaukes@student.codam.nl>             +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/10/27 23:26:42 by jaukes        #+#    #+#                 */
-/*   Updated: 2026/11/30 17:25:52 by jaukes        ########   odam.nl         */
+/*   Updated: 2026/12/01 13:52:20 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,12 +85,12 @@ int	main(int argc, char *argv[])
 		return (1);
 	}
 	ctx.bench.disorder = compute_disorder(&ctx.a);
+	if (opts.strat == S_NONE)
+		opts.strat = S_ADAPTIVE;
 	ctx.bench.input_strat = opts.strat;
 	if (argc > 1 && ctx.bench.disorder > 0.0)
 	{
-		if (opts.strat == S_NONE)
-			opts.strat = S_ADAPTIVE;
-		else if (opts.strat == S_SIMPLE)
+		if (opts.strat == S_SIMPLE)
 			sort_simple(&ctx);
 		else if (opts.strat == S_MEDIUM)
 			sort_medium(&ctx);
@@ -99,7 +99,7 @@ int	main(int argc, char *argv[])
 		else if (opts.strat == S_ADAPTIVE)
 			sort_adaptive(&ctx);
 	}
-	ctx.bench.real_strat = opts.strat;
+	// ctx.bench.real_strat = opts.strat;
 	if (opts.is_bench)
 		print_bench_results(&ctx.bench);
 	stack_free(&ctx.a);

@@ -6,7 +6,7 @@
 /*   By: jaukes <jaukes@student.codam.nl>             +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/30 15:10:01 by jaukes        #+#    #+#                 */
-/*   Updated: 2026/11/30 17:28:01 by jaukes        ########   odam.nl         */
+/*   Updated: 2026/12/01 12:41:55 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -111,7 +111,5 @@ static void	sort_a(t_context *ctx, size_t n)
 
 void	sort_complex(t_context *ctx)
 {
-	print_stack(&ctx->a);
 	sort_a(ctx, ctx->a.len);
-	print_stack(&ctx->a);
 }
