@@ -6,7 +6,7 @@
 /*   By: kivan-ei <kivan-ei@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/17 14:12:48 by kivan-ei      #+#    #+#                 */
-/*   Updated: 2026/12/01 13:10:19 by kivan-ei      ########   odam.nl         */
+/*   Updated: 2026/12/01 15:10:01 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,6 +88,7 @@ void	sort_medium(t_context *ctx)
 	size_t	chunk_size;
 	size_t	low;
 
+	ctx->bench.real_strat = S_MEDIUM;
 	chunk_size = 1;
 	while (chunk_size <= ctx->a.len / chunk_size)
 		chunk_size++;

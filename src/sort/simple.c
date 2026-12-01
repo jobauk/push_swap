@@ -6,7 +6,7 @@
 /*   By: kivan-ei <kivan-ei@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/06 13:54:35 by kivan-ei      #+#    #+#                 */
-/*   Updated: 2026/11/30 16:17:13 by jaukes        ########   odam.nl         */
+/*   Updated: 2026/12/01 15:10:25 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@ void	sort_simple(t_context *ctx)
 	size_t	i;
 	size_t	j;
 
+	ctx->bench.real_strat = S_SIMPLE;
 	i = 0;
 	if (!ctx->a.len)
 		return ;
