@@ -6,7 +6,7 @@
 /*   By: jaukes <jaukes@student.codam.nl>             +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/30 15:10:01 by jaukes        #+#    #+#                 */
-/*   Updated: 2026/12/01 12:41:55 by jaukes        ########   odam.nl         */
+/*   Updated: 2026/12/01 15:09:48 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ static void	sort_b(t_context *ctx, size_t n)
 	lowhigh(&low, &high, &ctx->b, n);
 	if (low == high)
 		return ;
-	pivot = (low + high) / 2;
+	pivot = (low + high) / 2 - 1;
 	i = 0;
 	moved = 0;
 	while (i++ < n)
@@ -111,5 +111,6 @@ static void	sort_a(t_context *ctx, size_t n)
 
 void	sort_complex(t_context *ctx)
 {
+	ctx->bench.real_strat = S_COMPLEX;
 	sort_a(ctx, ctx->a.len);
 }
