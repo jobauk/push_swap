@@ -6,21 +6,16 @@
 /*   By: kivan-ei <kivan-ei@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/26 13:54:35 by kivan-ei      #+#    #+#                 */
-/*   Updated: 2026/11/30 16:15:35 by jaukes        ########   odam.nl         */
+/*   Updated: 2026/12/01 13:44:36 by kivan-ei      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "sort.h"
 
-static void	sort_linear(t_context *ctx)
-{
-	(void)ctx;
-}
-
 void	sort_adaptive(t_context *ctx)
 {
 	if (ctx->bench.disorder < 0.2)
-		sort_linear(ctx);
+		sort_simple(ctx);
 	else if (ctx->bench.disorder >= 0.2 && ctx->bench.disorder < 0.5)
 		sort_medium(ctx);
 	else

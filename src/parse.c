@@ -6,7 +6,7 @@
 /*   By: kivan-ei <kivan-ei@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/26 15:44:59 by kivan-ei      #+#    #+#                 */
-/*   Updated: 2026/11/30 17:26:04 by jaukes        ########   odam.nl         */
+/*   Updated: 2026/12/01 13:09:59 by kivan-ei      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,3 +74,4 @@ int	parse_flags(t_opts *opts, char *argv[], int argc)
 	}
 	return (i);
 }
+
