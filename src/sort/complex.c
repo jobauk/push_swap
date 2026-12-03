@@ -6,7 +6,7 @@
 /*   By: jaukes <jaukes@student.codam.nl>             +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/30 15:10:01 by jaukes        #+#    #+#                 */
-/*   Updated: 2026/12/03 16:08:09 by kivan-ei      ########   odam.nl         */
+/*   Updated: 2026/12/03 17:25:39 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,9 @@ static int	choose_pivot(t_stack *stack, size_t n)
 			high = stack_at(stack, i);
 		i++;
 	}
-	mid = (low + high) / 2;
+	if (n <= 2)
+		return (low);
+	mid = low / 2 + high / 2 + (low % 2 + high % 2) / 2;
 	i = 0;
 	while (i < n)
 	{
@@ -64,10 +66,7 @@ static void	sort_b(t_context *ctx, size_t n)
 	while (i++ < n)
 	{
 		if (stack_at(&ctx->b, 0) > pivot)
-		{
-			pusha(ctx);
-			moved++;
-		}
+			moved += (size_t)pusha(ctx);
 		else
 			rotateb(ctx);
 	}
@@ -96,10 +95,7 @@ static void	sort_a(t_context *ctx, size_t n)
 	while (i++ < n)
 	{
 		if (stack_at(&ctx->a, 0) <= pivot)
-		{
-			pushb(ctx);
-			moved++;
-		}
+			moved += (size_t)pushb(ctx);
 		else
 			rotatea(ctx);
 	}
