@@ -6,7 +6,7 @@
 /*   By: jaukes <jaukes@student.codam.nl>             +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/30 15:10:01 by jaukes        #+#    #+#                 */
-/*   Updated: 2026/12/03 14:27:12 by jaukes        ########   odam.nl         */
+/*   Updated: 2026/12/03 16:08:09 by kivan-ei      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -116,5 +116,7 @@ static void	sort_a(t_context *ctx, size_t n)
 void	sort_complex(t_context *ctx)
 {
 	ctx->bench.real_strat = S_COMPLEX;
+	if (ctx->bench.disorder == 0.0)
+		return ;
 	sort_a(ctx, ctx->a.len);
 }

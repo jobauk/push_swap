@@ -6,7 +6,7 @@
 /*   By: jaukes <jaukes@student.codam.nl>             +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/10/27 23:26:42 by jaukes        #+#    #+#                 */
-/*   Updated: 2026/12/03 16:02:53 by kivan-ei      ########   odam.nl         */
+/*   Updated: 2026/12/03 16:06:58 by kivan-ei      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,7 +90,7 @@ int	main(int argc, char *argv[])
 	if (opts.strat == S_NONE)
 		opts.strat = S_ADAPTIVE;
 	ctx.bench.input_strat = opts.strat;
-	if (argc > 1 && ctx.bench.disorder > 0.0)
+	if (argc > 1)
 	{
 		if (opts.strat == S_SIMPLE)
 			sort_simple(&ctx);
@@ -101,6 +101,7 @@ int	main(int argc, char *argv[])
 		else if (opts.strat == S_ADAPTIVE)
 			sort_adaptive(&ctx);
 	}
+	
 	if (opts.is_bench)
 		print_bench_results(&ctx.bench);
 	stack_free(&ctx.a);
