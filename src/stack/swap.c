@@ -6,7 +6,7 @@
 /*   By: kivan-ei <kivan-ei@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/10/29 15:24:12 by kivan-ei      #+#    #+#                 */
-/*   Updated: 2026/11/30 17:25:03 by jaukes        ########   odam.nl         */
+/*   Updated: 2026/12/03 15:30:19 by kivan-ei      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,12 +50,11 @@ int	swapb(t_context *ctx)
 
 int	swap_all(t_context *ctx)
 {
-	int	ret;
-
-	ret = stack_swap(&ctx->a);
-	ret = stack_swap(&ctx->b);
-	if (ret)
+	if (stack_swap(&ctx->a) || stack_swap(&ctx->b))
+	{
 		ft_printf("ss\n");
-	ctx->bench.ss_ops += ret;
-	return (ret);
+		ctx->bench.ss_ops++;
+		return (1);
+	}
+	return (0);
 }
