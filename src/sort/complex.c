@@ -6,7 +6,7 @@
 /*   By: jaukes <jaukes@student.codam.nl>             +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/30 15:10:01 by jaukes        #+#    #+#                 */
-/*   Updated: 2026/12/03 16:08:09 by kivan-ei      ########   odam.nl         */
+/*   Updated: 2026/12/03 16:14:25 by kivan-ei      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,8 @@
 #include "stack.h"
 #include <stddef.h>
 
-void	print_stack(t_stack *stack);
+void		print_stack(t_stack *stack);
+static void	sort_a(t_context *ctx, size_t n);
 
 static int	choose_pivot(t_stack *stack, size_t n)
 {
@@ -46,8 +47,6 @@ static int	choose_pivot(t_stack *stack, size_t n)
 	}
 	return (low);
 }
-
-static void	sort_a(t_context *ctx, size_t n);
 
 static void	sort_b(t_context *ctx, size_t n)
 {
