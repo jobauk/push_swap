@@ -6,7 +6,7 @@
 /*   By: kivan-ei <kivan-ei@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/26 15:44:59 by kivan-ei      #+#    #+#                 */
-/*   Updated: 2026/12/01 15:27:14 by jaukes        ########   odam.nl         */
+/*   Updated: 2026/12/03 13:39:32 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,8 +42,11 @@ int	parse_stack(t_stack *a, t_stack *b, char *argv[], int argc)
 int	parse_flag(t_opts *opts, char *arg)
 {
 	if (ft_memcmp(arg, "bench", 6) == 0)
+	{
 		opts->is_bench = 1;
-	else if (opts->strat == S_NONE)
+		return (0);
+	}
+	if (opts->strat == S_NONE)
 	{
 		if (ft_memcmp(arg, "simple", 7) == 0)
 			opts->strat = S_SIMPLE;
@@ -55,8 +58,9 @@ int	parse_flag(t_opts *opts, char *arg)
 			opts->strat = S_ADAPTIVE;
 		else
 			return (-1);
+		return (0);
 	}
-	return (0);
+	return (-1);
 }
 
 int	parse_flags(t_opts *opts, char *argv[], int argc)
