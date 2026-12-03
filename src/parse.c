@@ -6,7 +6,7 @@
 /*   By: kivan-ei <kivan-ei@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/26 15:44:59 by kivan-ei      #+#    #+#                 */
-/*   Updated: 2026/12/03 13:39:32 by jaukes        ########   odam.nl         */
+/*   Updated: 2026/12/03 14:03:25 by kivan-ei      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,11 +29,7 @@ int	parse_stack(t_stack *a, t_stack *b, char *argv[], int argc)
 	{
 		stack_append(a, ft_strtoi(argv[i], &status));
 		if (status == -1)
-		{
-			// stack_free(a);
-			// stack_free(b);
 			return (-1);
-		}
 		i++;
 	}
 	return (0);
