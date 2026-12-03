@@ -6,7 +6,7 @@
 /*   By: jaukes <jaukes@student.codam.nl>             +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/10/28 18:03:45 by jaukes        #+#    #+#                 */
-/*   Updated: 2026/11/26 14:14:34 by jaukes        ########   odam.nl         */
+/*   Updated: 2026/12/03 13:32:28 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,27 +14,27 @@
 
 int	ft_strtoi(const char *s, int *status)
 {
-	int	total;
-	int	sign;
+	int		res;
+	int		sign;
+	char	c;
 
-	total = 0;
+	res = 0;
 	sign = 1;
-	*status = 0;
+	*status = (*s < '0' || *s > '9') * -1;
 	if (*s == '-')
 		sign = -1;
 	s += (*s == '-' || *s == '+');
+	if (*s >= '0' && *s <= '9')
+		*status = 0;
 	while (*s >= '0' && *s <= '9')
 	{
-		if (total <= INT_MAX / 10 && total >= INT_MIN / 10)
-			total *= 10;
-		else
-			break ;
-		if (total >= INT_MIN + (*s - '0') && total <= INT_MAX - (*s - '0'))
-			total += (*s++ - '0') * sign;
+		c = *s - '0';
+		if (res >= INT_MIN / 10 + c && res <= INT_MAX / 10 - c)
+			res = res * 10 + c * sign;
 		else
 			break ;
 	}
 	if (*s)
 		*status = -1;
-	return (total);
+	return (res);
 }
