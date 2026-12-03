@@ -6,7 +6,7 @@
 /*   By: jaukes <jaukes@student.codam.nl>             +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/30 15:10:01 by jaukes        #+#    #+#                 */
-/*   Updated: 2026/12/01 15:29:14 by jaukes        ########   odam.nl         */
+/*   Updated: 2026/12/03 14:27:12 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,40 +16,49 @@
 
 void	print_stack(t_stack *stack);
 
-static void	lowhigh(int *lo, int *hi, t_stack *stack, size_t n)
+static int	choose_pivot(t_stack *stack, size_t n)
 {
 	size_t	i;
+	int		low;
+	int		mid;
+	int		high;
 
 	i = 0;
-	*lo = stack_at(stack, 0);
-	*hi = stack_at(stack, 0);
+	low = stack_at(stack, 0);
+	high = stack_at(stack, 0);
 	while (i < n)
 	{
-		if (stack_at(stack, i) < *lo)
-			*lo = stack_at(stack, i);
-		if (stack_at(stack, i) > *hi)
-			*hi = stack_at(stack, i);
+		if (stack_at(stack, i) < low)
+			low = stack_at(stack, i);
+		if (stack_at(stack, i) > high)
+			high = stack_at(stack, i);
 		i++;
 	}
+	mid = (low + high) / 2;
+	i = 0;
+	while (i < n)
+	{
+		if (stack_at(stack, i) <= mid && stack_at(stack, i) > low)
+			low = stack_at(stack, i);
+		if (stack_at(stack, i) > mid && stack_at(stack, i) < high)
+			high = stack_at(stack, i);
+		i++;
+	}
+	return (low);
 }
 
 static void	sort_a(t_context *ctx, size_t n);
 
 static void	sort_b(t_context *ctx, size_t n)
 {
-	int		low;
-	int		high;
-	long long	pivot;
+	int		pivot;
 	size_t	moved;
 	size_t	kept;
 	size_t	i;
 
 	if (n < 2)
 		return ;
-	lowhigh(&low, &high, &ctx->b, n);
-	if (low == high)
-		return ;
-	pivot = ((long long)low + (long long)high) / 2 - 1;
+	pivot = choose_pivot(&ctx->b, n);
 	i = 0;
 	moved = 0;
 	while (i++ < n)
@@ -74,19 +83,14 @@ static void	sort_b(t_context *ctx, size_t n)
 
 static void	sort_a(t_context *ctx, size_t n)
 {
-	int		low;
-	int		high;
-	long long		pivot;
+	int		pivot;
 	size_t	moved;
 	size_t	kept;
 	size_t	i;
 
 	if (n < 2)
 		return ;
-	lowhigh(&low, &high, &ctx->a, n);
-	if (low == high)
-		return ;
-	pivot = ((long long)low + (long long)high) / 2 - 1;
+	pivot = choose_pivot(&ctx->a, n);
 	i = 0;
 	moved = 0;
 	while (i++ < n)
