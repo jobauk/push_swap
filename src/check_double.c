@@ -6,12 +6,11 @@
 /*   By: kivan-ei <kivan-ei@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/19 15:49:01 by kivan-ei      #+#    #+#                 */
-/*   Updated: 2026/11/30 16:10:41 by jaukes        ########   odam.nl         */
+/*   Updated: 2026/12/04 16:42:44 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "stack.h"
-#include <stdio.h>
 
 int	check_double(t_stack *a)
 {

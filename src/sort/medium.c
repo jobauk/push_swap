@@ -6,13 +6,12 @@
 /*   By: kivan-ei <kivan-ei@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/17 14:12:48 by kivan-ei      #+#    #+#                 */
-/*   Updated: 2026/12/04 15:59:47 by kivan-ei      ########   odam.nl         */
+/*   Updated: 2026/12/04 16:42:02 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "sort.h"
 #include "stack.h"
-#include <stdio.h>
 
 static size_t	chunk_max(t_context *ctx, size_t chunk_size)
 {

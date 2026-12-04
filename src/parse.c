@@ -6,14 +6,13 @@
 /*   By: kivan-ei <kivan-ei@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/26 15:44:59 by kivan-ei      #+#    #+#                 */
-/*   Updated: 2026/12/04 15:49:38 by kivan-ei      ########   odam.nl         */
+/*   Updated: 2026/12/04 16:42:51 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include "stack.h"
 #include "libft.h"
-#include <stdio.h>
 
 int	parse_stack(t_stack *a, t_stack *b, char *argv[], int argc)
 {

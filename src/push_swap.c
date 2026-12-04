@@ -6,14 +6,13 @@
 /*   By: jaukes <jaukes@student.codam.nl>             +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/10/27 23:26:42 by jaukes        #+#    #+#                 */
-/*   Updated: 2026/12/04 16:37:19 by kivan-ei      ########   odam.nl         */
+/*   Updated: 2026/12/04 16:43:14 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include "stack.h"
 #include "sort.h"
-#include <stdio.h>
 #include <unistd.h>
 
 static double	compute_disorder(t_stack *stack)
@@ -41,21 +40,6 @@ static double	compute_disorder(t_stack *stack)
 		i++;
 	}
 	return (mistakes / total);
-}
-
-void	print_stack(t_stack *stack)
-{
-	size_t	i;
-
-	i = 0;
-	fprintf(stderr, "[");
-	while (i < stack->len)
-	{
-		fprintf(stderr, "%d", stack_at(stack, i));
-		if (++i < stack->len)
-			fprintf(stderr, ", ");
-	}
-	fprintf(stderr, "]\n");
 }
 
 int	parse_args(t_context *ctx, char *argv[], int argc)
