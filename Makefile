@@ -17,7 +17,7 @@ DEBUG_DEPS := $(DEBUG_OBJS:.o=.d)
 INC_DIRS := $(shell find $(SRC_DIR) -type d) $(wildcard $(LIB_DIR)/*/include) $(LIB_DIR)/libft
 INC_FLAGS := $(addprefix -I,$(INC_DIRS))
 
-LIBS := lib/ft_printf/libftprintf.a lib/libft/libft.a
+LIBS := lib/libft/libft.a
 
 CFLAGS := -Wall -Wextra -Werror -Wpedantic -MMD -MP $(INC_FLAGS)
 LD_FLAGS := -fsanitize=address,undefined
@@ -73,9 +73,11 @@ $(LIBS):
 
 clean:
 	rm -rf $(BUILD_DIR)
+	$(MAKE) -C ./$(dir $(LIBS)) clean
 
 fclean: clean
 	rm -rf $(OUT_DIR)
+	rm -f ./$(LIBS)
 
 re: fclean all
 
