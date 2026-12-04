@@ -6,7 +6,7 @@
 /*   By: jaukes <jaukes@student.codam.nl>             +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/10/27 23:26:42 by jaukes        #+#    #+#                 */
-/*   Updated: 2026/12/04 21:43:13 by jaukes        ########   odam.nl         */
+/*   Updated: 2026/12/04 22:51:23 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,7 @@ int	parse_args(t_context *ctx, char *argv[], int argc)
 	nflags = parse_flags(&opts, ++argv, --argc);
 	if (nflags == -1
 		|| parse_stack(&ctx->b, &ctx->a, argv + nflags, argc - nflags) == -1
-		|| check_double(&ctx->a) == -1)
+		|| check_double(&ctx->b) == -1)
 	{
 		write(STDERR_FILENO, "Error\n", 6);
 		stack_free(&ctx->a);
