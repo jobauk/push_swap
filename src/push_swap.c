@@ -6,7 +6,7 @@
 /*   By: jaukes <jaukes@student.codam.nl>             +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/10/27 23:26:42 by jaukes        #+#    #+#                 */
-/*   Updated: 2026/12/04 13:30:42 by kivan-ei      ########   odam.nl         */
+/*   Updated: 2026/12/04 14:22:56 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,53 +58,49 @@ void	print_stack(t_stack *stack)
 	fprintf(stderr, "]\n");
 }
 
-int	main(int argc, char *argv[])
+int	parse_args(t_context *ctx, char *argv[], int argc)
 {
 	int			nflags;
 	t_opts		opts;
+
+	opts = (t_opts){0};
+	nflags = parse_flags(&opts, ++argv, --argc);
+	if (nflags == -1
+		|| parse_stack(&ctx->a, &ctx->b, argv + nflags, argc - nflags) == -1
+		|| check_double(&ctx->a) == -1)
+	{
+		write(STDERR_FILENO, "Error\n", 35);
+		stack_free(&ctx->a);
+		stack_free(&ctx->b);
+		return (-1);
+	}
+	ctx->bench.input_strat = S_ADAPTIVE;
+	if (opts.strat != S_NONE)
+		ctx->bench.input_strat = opts.strat;
+	ctx->is_bench = opts.is_bench;
+	return (0);
+}
+
+int	main(int argc, char *argv[])
+{
 	t_context	ctx;
 
 	ctx = (t_context){0};
-	opts = (t_opts){0};
-	nflags = parse_flags(&opts, ++argv, --argc);
-	if (nflags == -1)
-	{
-		write(STDERR_FILENO, "Error: invalid flag\n", 20);
+	if (parse_args(&ctx, argv, argc) == -1)
 		return (1);
-	}
-	if (parse_stack(&ctx.a, &ctx.b, argv + nflags, argc - nflags) == -1)
-	{
-		write(STDERR_FILENO, "Error: invalid sequence of numbers\n", 35);
-		stack_free(&ctx.a);
-		stack_free(&ctx.b);
-		return (1);
-	}
-	if (check_double(&ctx.a) == -1)
-	{
-		write(STDERR_FILENO, "Error: duplicate values\n", 24);
-		stack_free(&ctx.a);
-		stack_free(&ctx.b);
-		return (1);
-	}
 	ctx.bench.disorder = compute_disorder(&ctx.a);
-	if (opts.strat == S_NONE)
-		opts.strat = S_ADAPTIVE;
-	ctx.bench.input_strat = opts.strat;
-	if (argc > 1)
 	if (argc > 1)
 	{
-		if (opts.strat == S_SIMPLE)
+		if (ctx.bench.input_strat == S_SIMPLE)
 			sort_simple(&ctx);
-		else if (opts.strat == S_MEDIUM)
+		else if (ctx.bench.input_strat == S_MEDIUM)
 			sort_medium(&ctx);
-		else if (opts.strat == S_COMPLEX)
+		else if (ctx.bench.input_strat == S_COMPLEX)
 			sort_complex(&ctx);
-		else if (opts.strat == S_ADAPTIVE)
+		else if (ctx.bench.input_strat == S_ADAPTIVE)
 			sort_adaptive(&ctx);
 	}
-	
-	
-	if (opts.is_bench)
+	if (ctx.is_bench)
 		print_bench_results(&ctx.bench);
 	stack_free(&ctx.a);
 	stack_free(&ctx.b);

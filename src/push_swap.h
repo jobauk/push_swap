@@ -6,7 +6,7 @@
 /*   By: kivan-ei <kivan-ei@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/10/28 12:59:43 by kivan-ei      #+#    #+#                 */
-/*   Updated: 2026/11/30 17:26:24 by jaukes        ########   odam.nl         */
+/*   Updated: 2026/12/04 14:21:47 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,6 +53,7 @@ typedef struct s_context
 	t_stack	a;
 	t_stack	b;
 	t_bench	bench;
+	int		is_bench;
 }	t_context;
 
 int		ft_strtoi(const char *s, int *status);
