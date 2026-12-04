@@ -6,30 +6,13 @@
 /*   By: kivan-ei <kivan-ei@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/17 14:12:48 by kivan-ei      #+#    #+#                 */
-/*   Updated: 2026/12/04 15:31:48 by kivan-ei      ########   odam.nl         */
+/*   Updated: 2026/12/04 15:59:47 by kivan-ei      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "sort.h"
 #include "stack.h"
 #include <stdio.h>
-
-static size_t	find_rank(t_stack *a, t_stack *b, int value)
-{
-	size_t	i;
-	size_t	rank;
-
-	i = 0;
-	rank = 0;
-	while (i < a->len)
-		if (stack_at(a, i++) < value)
-			rank++;
-	i = 0;
-	while (i < b->len)
-		if (stack_at(b, i++) < value)
-			rank++;
-	return (rank);
-}
 
 static size_t	chunk_max(t_context *ctx, size_t chunk_size)
 {
@@ -55,7 +38,7 @@ static void	push_chunk(t_context *ctx, size_t low, size_t size)
 	remaining = size;
 	while (ctx->a.len && remaining)
 	{
-		rank = find_rank(&ctx->a, &ctx->b, stack_at(&ctx->a, 0));
+		rank = (size_t)stack_at(&ctx->a, 0);
 		if (rank >= low && rank < low + size)
 		{
 			pushb(ctx);

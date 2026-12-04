@@ -6,7 +6,7 @@
 /*   By: kivan-ei <kivan-ei@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/12/04 15:15:51 by kivan-ei      #+#    #+#                 */
-/*   Updated: 2026/12/04 15:53:52 by kivan-ei      ########   odam.nl         */
+/*   Updated: 2026/12/04 16:01:11 by kivan-ei      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ void	print_stack(t_stack *stack);
 static int	find_rank(t_stack *a, int value)
 {
 	size_t	i;
-	int	rank;
+	int		rank;
 
 	i = 0;
 	rank = 0;
@@ -28,9 +28,9 @@ static int	find_rank(t_stack *a, int value)
 	return (rank);
 }
 
-void set_rank(t_stack *a, t_stack *b)
+void	set_rank(t_stack *a, t_stack *b)
 {
-	size_t i;
+	size_t	i;
 
 	i = 0;
 	while (i < a->len)
