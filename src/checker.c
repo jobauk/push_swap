@@ -6,7 +6,7 @@
 /*   By: jaukes <jaukes@student.codam.nl>             +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/12/04 21:24:03 by jaukes        #+#    #+#                 */
-/*   Updated: 2026/12/04 22:47:22 by jaukes        ########   odam.nl         */
+/*   Updated: 2026/12/04 22:56:57 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,6 +85,8 @@ int	main(int argc, char *argv[])
 	t_context	ctx;
 	char		*line;
 
+	if (argc < 2)
+		return (0);
 	ctx = (t_context){0};
 	ctx.is_checker = 1;
 	if (parse_stack(&ctx.a, &ctx.b, argv + 1, argc - 1) == -1
