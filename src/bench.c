@@ -6,7 +6,7 @@
 /*   By: jaukes <jaukes@student.codam.nl>             +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/17 15:40:11 by jaukes        #+#    #+#                 */
-/*   Updated: 2026/12/04 15:26:15 by jaukes        ########   odam.nl         */
+/*   Updated: 2026/12/04 16:39:39 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,7 +83,7 @@ void	print_bench_results(t_bench *bench)
 
 	total_ops = bench->sa_ops + bench->sb_ops + bench->ss_ops + bench->pa_ops
 		+ bench->pb_ops + bench->ra_ops + bench->rb_ops + bench->rr_ops
-		+ bench->rra_ops + bench->rrb_ops;
+		+ bench->rra_ops + bench->rrb_ops + bench->rrr_ops;
 	ft_putstr_fd("[bench] disorder:  ", STDERR_FILENO);
 	print_disorder(bench->disorder);
 	ft_putendl_fd("%", STDERR_FILENO);
