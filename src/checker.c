@@ -6,7 +6,7 @@
 /*   By: jaukes <jaukes@student.codam.nl>             +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/12/04 21:24:03 by jaukes        #+#    #+#                 */
-/*   Updated: 2026/12/04 22:56:57 by jaukes        ########   odam.nl         */
+/*   Updated: 2026/12/04 23:20:17 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,11 +45,11 @@ static int	do_op(t_context *ctx, const char *op)
 	return (0);
 }
 
-static int	error(t_context ctx)
+static int	error(t_context *ctx)
 {
 	ft_putstr_fd("Error\n", STDERR_FILENO);
-	stack_free(&ctx.a);
-	stack_free(&ctx.b);
+	stack_free(&ctx->a);
+	stack_free(&ctx->b);
 	return (1);
 }
 
@@ -80,10 +80,31 @@ static double	compute_disorder(t_stack *stack)
 	return (mistakes / total);
 }
 
+static int	check(t_context *ctx)
+{
+	char	*line;
+	int		op_result;
+
+	while (1)
+	{
+		line = get_next_line(STDIN_FILENO);
+		if (!line)
+			break ;
+		op_result = do_op(ctx, line);
+		free(line);
+		if (op_result == -1)
+			return (-1);
+	}
+	if (compute_disorder(&ctx->a) > 0.0 || ctx->b.len > 0)
+		ft_puts("KO\n");
+	else
+		ft_puts("OK\n");
+	return (0);
+}
+
 int	main(int argc, char *argv[])
 {
 	t_context	ctx;
-	char		*line;
 
 	if (argc < 2)
 		return (0);
@@ -91,19 +112,8 @@ int	main(int argc, char *argv[])
 	ctx.is_checker = 1;
 	if (parse_stack(&ctx.a, &ctx.b, argv + 1, argc - 1) == -1
 		|| check_double(&ctx.a) == -1)
-		return (error(ctx));
-	while (1)
-	{
-		line = get_next_line(STDIN_FILENO);
-		if (!line)
-			break ;
-		if (do_op(&ctx, line) == -1)
-			return (error(ctx));
-	}
-	if (compute_disorder(&ctx.a) > 0.0 || ctx.b.len > 0)
-		ft_puts("KO\n");
-	else
-		ft_puts("OK\n");
+		return (error(&ctx));
+	check(&ctx);
 	stack_free(&ctx.a);
 	stack_free(&ctx.b);
 }
