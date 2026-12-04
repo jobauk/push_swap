@@ -6,7 +6,7 @@
 /*   By: kivan-ei <kivan-ei@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/10/29 15:25:49 by kivan-ei      #+#    #+#                 */
-/*   Updated: 2026/12/03 15:43:07 by kivan-ei      ########   odam.nl         */
+/*   Updated: 2026/12/04 00:10:00 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,11 +47,14 @@ int	rotateb(t_context *ctx)
 
 int	rotate_all(t_context *ctx)
 {
-	if (stack_rotate(&ctx->a) || stack_rotate(&ctx->b))
-	{
-		ft_printf("rr\n");
-		ctx->bench.rr_ops++;
-		return (1);
-	}
-	return (0);
+	int	changed_a;
+	int	changed_b;
+
+	changed_a = stack_rotate(&ctx->a);
+	changed_b = stack_rotate(&ctx->b);
+	if (!changed_a && !changed_b)
+		return (0);
+	ft_printf("rr\n");
+	ctx->bench.rr_ops++;
+	return (1);
 }

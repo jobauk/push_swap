@@ -6,7 +6,7 @@
 /*   By: jaukes <jaukes@student.codam.nl>             +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/30 15:10:01 by jaukes        #+#    #+#                 */
-/*   Updated: 2026/12/03 16:14:25 by kivan-ei      ########   odam.nl         */
+/*   Updated: 2026/12/04 13:30:18 by kivan-ei      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,23 @@
 #include "stack.h"
 #include <stddef.h>
 
-void		print_stack(t_stack *stack);
-static void	sort_a(t_context *ctx, size_t n);
+static void	get_minmax(t_stack *stack, size_t n, int *low, int *high)
+{
+	size_t	i;
+	int		value;
+
+	i = 1;
+	*low = stack_at(stack, 0);
+	*high = *low;
+	while (i < n)
+	{
+		value = stack_at(stack, i++);
+		if (value < *low)
+			*low = value;
+		else if (value > *high)
+			*high = value;
+	}
+}
 
 static int	choose_pivot(t_stack *stack, size_t n)
 {
@@ -23,27 +38,18 @@ static int	choose_pivot(t_stack *stack, size_t n)
 	int		low;
 	int		mid;
 	int		high;
+	int		value;
 
 	i = 0;
-	low = stack_at(stack, 0);
-	high = stack_at(stack, 0);
+	get_minmax(stack, n, &low, &high);
+	if (n <= 2)
+		return (low);
+	mid = low / 2 + high / 2 + (low % 2 + high % 2) / 2;
 	while (i < n)
 	{
-		if (stack_at(stack, i) < low)
-			low = stack_at(stack, i);
-		if (stack_at(stack, i) > high)
-			high = stack_at(stack, i);
-		i++;
-	}
-	mid = (low + high) / 2;
-	i = 0;
-	while (i < n)
-	{
-		if (stack_at(stack, i) <= mid && stack_at(stack, i) > low)
-			low = stack_at(stack, i);
-		if (stack_at(stack, i) > mid && stack_at(stack, i) < high)
-			high = stack_at(stack, i);
-		i++;
+		value = stack_at(stack, i++);
+		if (value <= mid && value > low)
+			low = value;
 	}
 	return (low);
 }
@@ -63,10 +69,7 @@ static void	sort_b(t_context *ctx, size_t n)
 	while (i++ < n)
 	{
 		if (stack_at(&ctx->b, 0) > pivot)
-		{
-			pusha(ctx);
-			moved++;
-		}
+			moved += (size_t)pusha(ctx);
 		else
 			rotateb(ctx);
 	}
@@ -95,10 +98,7 @@ static void	sort_a(t_context *ctx, size_t n)
 	while (i++ < n)
 	{
 		if (stack_at(&ctx->a, 0) <= pivot)
-		{
-			pushb(ctx);
-			moved++;
-		}
+			moved += (size_t)pushb(ctx);
 		else
 			rotatea(ctx);
 	}
