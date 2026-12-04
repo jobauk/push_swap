@@ -6,7 +6,7 @@
 /*   By: kivan-ei <kivan-ei@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/10/28 12:59:43 by kivan-ei      #+#    #+#                 */
-/*   Updated: 2026/12/04 14:21:47 by jaukes        ########   odam.nl         */
+/*   Updated: 2026/12/04 15:44:16 by kivan-ei      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,5 +67,7 @@ int		check_double(t_stack *a);
 int		parse_stack(t_stack *a, t_stack *b, char *argv[], int argc);
 
 int		parse_flags(t_opts *opts, char *argv[], int argc);
+void set_rank(t_stack *a, t_stack *b);
+
 
 #endif
