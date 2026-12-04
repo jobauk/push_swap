@@ -6,7 +6,7 @@
 /*   By: kivan-ei <kivan-ei@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/10/28 12:59:43 by kivan-ei      #+#    #+#                 */
-/*   Updated: 2026/12/04 22:39:49 by jaukes        ########   odam.nl         */
+/*   Updated: 2026/12/04 23:01:17 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,20 +26,20 @@ typedef enum e_strategy
 
 typedef struct s_bench
 {
-	double		disorder;
-	t_strategy	input_strat;
-	t_strategy	real_strat;
-	int			sa_ops;
-	int			sb_ops;
-	int			ss_ops;
-	int			pa_ops;
-	int			pb_ops;
-	int			ra_ops;
-	int			rb_ops;
-	int			rr_ops;
-	int			rra_ops;
-	int			rrb_ops;
-	int			rrr_ops;
+	double				disorder;
+	t_strategy			input_strat;
+	t_strategy			real_strat;
+	unsigned long long	sa_ops;
+	unsigned long long	sb_ops;
+	unsigned long long	ss_ops;
+	unsigned long long	pa_ops;
+	unsigned long long	pb_ops;
+	unsigned long long	ra_ops;
+	unsigned long long	rb_ops;
+	unsigned long long	rr_ops;
+	unsigned long long	rra_ops;
+	unsigned long long	rrb_ops;
+	unsigned long long	rrr_ops;
 }	t_bench;
 
 typedef struct s_opts
