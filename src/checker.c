@@ -6,7 +6,7 @@
 /*   By: jaukes <jaukes@student.codam.nl>             +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/12/04 21:24:03 by jaukes        #+#    #+#                 */
-/*   Updated: 2026/12/04 22:44:27 by jaukes        ########   odam.nl         */
+/*   Updated: 2026/12/04 22:47:22 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,10 +47,10 @@ static int	do_op(t_context *ctx, const char *op)
 
 static int	error(t_context ctx)
 {
- 	ft_putstr_fd("Error\n", STDERR_FILENO);
- 	stack_free(&ctx.a);
- 	stack_free(&ctx.b);
- 	return (1);
+	ft_putstr_fd("Error\n", STDERR_FILENO);
+	stack_free(&ctx.a);
+	stack_free(&ctx.b);
+	return (1);
 }
 
 static double	compute_disorder(t_stack *stack)
@@ -88,7 +88,7 @@ int	main(int argc, char *argv[])
 	ctx = (t_context){0};
 	ctx.is_checker = 1;
 	if (parse_stack(&ctx.a, &ctx.b, argv + 1, argc - 1) == -1
-			|| check_double(&ctx.a) == -1)
+		|| check_double(&ctx.a) == -1)
 		return (error(ctx));
 	while (1)
 	{
@@ -96,7 +96,7 @@ int	main(int argc, char *argv[])
 		if (!line)
 			break ;
 		if (do_op(&ctx, line) == -1)
-		 	return (error(ctx));
+			return (error(ctx));
 	}
 	if (compute_disorder(&ctx.a) > 0.0 || ctx.b.len > 0)
 		ft_puts("KO\n");
