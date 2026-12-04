@@ -6,7 +6,7 @@
 /*   By: kivan-ei <kivan-ei@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/10/29 15:20:56 by kivan-ei      #+#    #+#                 */
-/*   Updated: 2026/12/04 15:24:30 by jaukes        ########   odam.nl         */
+/*   Updated: 2026/12/04 22:40:28 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ int	pusha(t_context *ctx)
 	int	ret;
 
 	ret = stack_push(&ctx->a, &ctx->b);
-	if (ret)
+	if (!ctx->is_checker && ret)
 		ft_puts("pa\n");
 	ctx->bench.pa_ops += ret;
 	return (ret);
@@ -42,7 +42,7 @@ int	pushb(t_context *ctx)
 	int	ret;
 
 	ret = stack_push(&ctx->b, &ctx->a);
-	if (ret)
+	if (!ctx->is_checker && ret)
 		ft_puts("pb\n");
 	ctx->bench.pb_ops += ret;
 	return (ret);

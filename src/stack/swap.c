@@ -6,7 +6,7 @@
 /*   By: kivan-ei <kivan-ei@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/10/29 15:24:12 by kivan-ei      #+#    #+#                 */
-/*   Updated: 2026/12/04 15:25:38 by jaukes        ########   odam.nl         */
+/*   Updated: 2026/12/04 22:42:42 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ int	swapa(t_context *ctx)
 	int	ret;
 
 	ret = stack_swap(&ctx->a);
-	if (ret)
+	if (!ctx->is_checker && ret)
 		ft_puts("sa\n");
 	ctx->bench.sa_ops += ret;
 	return (ret);
@@ -42,7 +42,7 @@ int	swapb(t_context *ctx)
 	int	ret;
 
 	ret = stack_swap(&ctx->b);
-	if (ret)
+	if (!ctx->is_checker && ret)
 		ft_puts("sb\n");
 	ctx->bench.sb_ops += ret;
 	return (ret);
@@ -57,7 +57,8 @@ int	swap_all(t_context *ctx)
 	changed_b = stack_swap(&ctx->b);
 	if (!changed_a && !changed_b)
 		return (0);
-	ft_puts("ss\n");
+	if (!ctx->is_checker)
+		ft_puts("ss\n");
 	ctx->bench.ss_ops++;
 	return (1);
 }
