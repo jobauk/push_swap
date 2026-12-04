@@ -6,11 +6,11 @@
 /*   By: kivan-ei <kivan-ei@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/10/29 15:25:49 by kivan-ei      #+#    #+#                 */
-/*   Updated: 2026/12/04 00:10:00 by jaukes        ########   odam.nl         */
+/*   Updated: 2026/12/04 15:25:18 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_printf.h"
+#include "libft.h"
 #include "stack.h"
 #include "push_swap.h"
 
@@ -29,7 +29,7 @@ int	rotatea(t_context *ctx)
 
 	ret = stack_rotate(&ctx->a);
 	if (ret)
-		ft_printf("ra\n");
+		ft_puts("ra\n");
 	ctx->bench.ra_ops += ret;
 	return (ret);
 }
@@ -40,7 +40,7 @@ int	rotateb(t_context *ctx)
 
 	ret = stack_rotate(&ctx->b);
 	if (ret)
-		ft_printf("rb\n");
+		ft_puts("rb\n");
 	ctx->bench.rb_ops += ret;
 	return (ret);
 }
@@ -54,7 +54,7 @@ int	rotate_all(t_context *ctx)
 	changed_b = stack_rotate(&ctx->b);
 	if (!changed_a && !changed_b)
 		return (0);
-	ft_printf("rr\n");
+	ft_puts("rr\n");
 	ctx->bench.rr_ops++;
 	return (1);
 }

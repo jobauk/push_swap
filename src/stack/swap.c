@@ -6,11 +6,11 @@
 /*   By: kivan-ei <kivan-ei@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/10/29 15:24:12 by kivan-ei      #+#    #+#                 */
-/*   Updated: 2026/12/04 00:09:04 by jaukes        ########   odam.nl         */
+/*   Updated: 2026/12/04 15:25:38 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_printf.h"
+#include "libft.h"
 #include "stack.h"
 #include "push_swap.h"
 
@@ -32,7 +32,7 @@ int	swapa(t_context *ctx)
 
 	ret = stack_swap(&ctx->a);
 	if (ret)
-		ft_printf("sa\n");
+		ft_puts("sa\n");
 	ctx->bench.sa_ops += ret;
 	return (ret);
 }
@@ -43,7 +43,7 @@ int	swapb(t_context *ctx)
 
 	ret = stack_swap(&ctx->b);
 	if (ret)
-		ft_printf("sb\n");
+		ft_puts("sb\n");
 	ctx->bench.sb_ops += ret;
 	return (ret);
 }
@@ -57,7 +57,7 @@ int	swap_all(t_context *ctx)
 	changed_b = stack_swap(&ctx->b);
 	if (!changed_a && !changed_b)
 		return (0);
-	ft_printf("ss\n");
+	ft_puts("ss\n");
 	ctx->bench.ss_ops++;
 	return (1);
 }
