@@ -6,13 +6,15 @@
 /*   By: jaukes <jaukes@student.codam.nl>             +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/30 15:10:01 by jaukes        #+#    #+#                 */
-/*   Updated: 2026/12/04 13:30:18 by kivan-ei      ########   odam.nl         */
+/*   Updated: 2026/12/04 13:32:56 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include "stack.h"
 #include <stddef.h>
+
+static void	sort_a(t_context *ctx, size_t n);
 
 static void	get_minmax(t_stack *stack, size_t n, int *low, int *high)
 {
