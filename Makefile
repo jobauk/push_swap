@@ -8,13 +8,16 @@ BUILD_DIR := ./build
 OUT_DIR := ./bin
 LIB_DIR := ./lib
 
-SRCS := $(shell find $(SRC_DIR) -name '*.c')
+SRCS := $(shell find $(SRC_DIR) -name '*.c' ! -name 'checker.c')
+BONUS_SRCS := $(SRC_DIR)/checker.c $(filter-out %/push_swap.c push_swap.c,$(SRCS)) lib/get_next_line/get_next_line.c lib/get_next_line/get_next_line_utils.c
 OBJS := $(patsubst $(SRC_DIR)/%.c,$(BUILD_DIR)/%.o,$(SRCS))
+BONUS_OBJS := $(patsubst $(SRC_DIR)/%.c,$(BUILD_DIR)/%.o,$(BONUS_SRCS))
 DEBUG_OBJS := $(patsubst $(SRC_DIR)/%.c,$(BUILD_DIR)/debug/%.o,$(SRCS))
 DEPS := $(OBJS:.o=.d)
+BONUS_DEPS := $(BUILD_DIR)/checker.d
 DEBUG_DEPS := $(DEBUG_OBJS:.o=.d)
 
-INC_DIRS := $(shell find $(SRC_DIR) -type d) $(wildcard $(LIB_DIR)/*/include) $(LIB_DIR)/libft
+INC_DIRS := $(shell find $(SRC_DIR) -type d) $(LIB_DIR)/libft $(LIB_DIR)/get_next_line
 INC_FLAGS := $(addprefix -I,$(INC_DIRS))
 
 LIBS := lib/libft/libft.a
@@ -30,6 +33,7 @@ DEBUG_CFLAGS := $(CFLAGS) \
 
 BIN := $(OUT_DIR)/$(NAME)
 DEBUG_BIN := $(OUT_DIR)/$(NAME).dbg
+BONUS_BIN := $(OUT_DIR)/checker
 	
 UNAME_S := $(shell uname -s)
 
@@ -40,6 +44,8 @@ else
 endif
 
 all: $(BIN)
+
+bonus: $(BONUS_BIN)
 
 run: $(BIN)
 	$(BIN)
@@ -59,6 +65,10 @@ $(BIN): $(OBJS) $(LIBS)
 $(DEBUG_BIN): $(DEBUG_OBJS) $(LIBS)
 	mkdir -p $(dir $@)
 	$(CC) $(DEBUG_CFLAGS) -o $@ $(DEBUG_OBJS) $(LIBS)
+
+$(BONUS_BIN): $(BONUS_OBJS) $(LIBS)
+	mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -o $@ $(BONUS_OBJS) $(LIBS)
 
 $(BUILD_DIR)/%.o: $(SRC_DIR)/%.c
 	mkdir -p $(dir $@)
@@ -82,5 +92,7 @@ fclean: clean
 re: fclean all
 
 -include $(DEPS)
+
+-include $(BONUS_DEPS)
 
 -include $(DEBUG_DEPS)
