@@ -6,7 +6,7 @@
 /*   By: kivan-ei <kivan-ei@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/26 15:44:59 by kivan-ei      #+#    #+#                 */
-/*   Updated: 2026/12/04 16:42:51 by jaukes        ########   odam.nl         */
+/*   Updated: 2026/12/04 21:34:27 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,6 @@ int	parse_stack(t_stack *a, t_stack *b, char *argv[], int argc)
 			return (-1);
 		i++;
 	}
-	set_rank(a, b);
 	return (0);
 }
 

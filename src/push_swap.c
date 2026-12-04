@@ -6,7 +6,7 @@
 /*   By: jaukes <jaukes@student.codam.nl>             +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/10/27 23:26:42 by jaukes        #+#    #+#                 */
-/*   Updated: 2026/12/04 16:43:14 by jaukes        ########   odam.nl         */
+/*   Updated: 2026/12/04 21:43:13 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,6 +58,7 @@ int	parse_args(t_context *ctx, char *argv[], int argc)
 		stack_free(&ctx->b);
 		return (-1);
 	}
+	set_rank(&ctx->b, &ctx->a);
 	ctx->bench.input_strat = S_ADAPTIVE;
 	if (opts.strat != S_NONE)
 		ctx->bench.input_strat = opts.strat;

@@ -6,14 +6,12 @@
 /*   By: kivan-ei <kivan-ei@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/12/04 15:15:51 by kivan-ei      #+#    #+#                 */
-/*   Updated: 2026/12/04 16:01:11 by kivan-ei      ########   odam.nl         */
+/*   Updated: 2026/12/04 21:34:01 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stddef.h>
 #include "stack.h"
-
-void	print_stack(t_stack *stack);
 
 static int	find_rank(t_stack *a, int value)
 {
