@@ -6,7 +6,7 @@
 /*   By: jaukes <jaukes@student.codam.nl>             +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/10/27 23:26:42 by jaukes        #+#    #+#                 */
-/*   Updated: 2026/12/04 22:55:49 by jaukes        ########   odam.nl         */
+/*   Updated: 2026/12/05 00:48:28 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,6 +70,8 @@ int	main(int argc, char *argv[])
 {
 	t_context	ctx;
 
+	if (argc < 2)
+		return (0);
 	ctx = (t_context){0};
 	if (parse_args(&ctx, argv, argc) == -1)
 		return (1);
