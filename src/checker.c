@@ -6,7 +6,7 @@
 /*   By: jaukes <jaukes@student.codam.nl>             +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/12/04 21:24:03 by jaukes        #+#    #+#                 */
-/*   Updated: 2026/12/04 23:20:17 by jaukes        ########   odam.nl         */
+/*   Updated: 2026/12/04 23:31:49 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -113,7 +113,8 @@ int	main(int argc, char *argv[])
 	if (parse_stack(&ctx.a, &ctx.b, argv + 1, argc - 1) == -1
 		|| check_double(&ctx.a) == -1)
 		return (error(&ctx));
-	check(&ctx);
+	if (check(&ctx) == -1)
+		return (error(&ctx));
 	stack_free(&ctx.a);
 	stack_free(&ctx.b);
 }
