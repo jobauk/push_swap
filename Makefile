@@ -8,8 +8,8 @@ BUILD_DIR := ./build
 OUT_DIR := ./bin
 LIB_DIR := ./lib
 
-SRCS := $(shell find $(SRC_DIR) -name '*.c' ! -name 'checker.c')
-BONUS_SRCS := $(SRC_DIR)/checker.c $(filter-out %/push_swap.c push_swap.c,$(SRCS)) lib/get_next_line/get_next_line.c lib/get_next_line/get_next_line_utils.c
+SRCS := $(shell find $(SRC_DIR) -name '*.c' ! -name 'checker_bonus.c')
+BONUS_SRCS := $(SRC_DIR)/checker_bonus.c $(filter-out %/push_swap.c push_swap.c,$(SRCS)) lib/get_next_line/get_next_line.c lib/get_next_line/get_next_line_utils.c
 OBJS := $(patsubst $(SRC_DIR)/%.c,$(BUILD_DIR)/%.o,$(SRCS))
 BONUS_OBJS := $(patsubst $(SRC_DIR)/%.c,$(BUILD_DIR)/%.o,$(BONUS_SRCS))
 DEBUG_OBJS := $(patsubst $(SRC_DIR)/%.c,$(BUILD_DIR)/debug/%.o,$(SRCS))
