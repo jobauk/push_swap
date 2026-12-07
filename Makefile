@@ -45,6 +45,8 @@ endif
 
 all: $(BIN)
 
+$(NAME): $(BIN)
+
 bonus: $(BONUS_BIN)
 
 run: $(BIN)
