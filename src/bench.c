@@ -6,7 +6,7 @@
 /*   By: jaukes <jaukes@student.codam.nl>             +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/11/17 15:40:11 by jaukes        #+#    #+#                 */
-/*   Updated: 2026/12/04 16:39:39 by jaukes        ########   odam.nl         */
+/*   Updated: 2026/12/07 13:35:19 by jaukes        ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,11 +16,12 @@
 
 static void	print_disorder(double db)
 {
-	db *= 100;
-	ft_putnbr_fd((int)db, STDERR_FILENO);
+	db *= 10000;
+	db += 0.5;
+	ft_putnbr_fd((int)db / 100, STDERR_FILENO);
 	ft_putchar_fd('.', STDERR_FILENO);
-	ft_putnbr_fd((int)(db * 10) % 10, STDERR_FILENO);
-	ft_putnbr_fd((int)(db * 100) % 10, STDERR_FILENO);
+	ft_putnbr_fd((int)(db / 10) % 10, STDERR_FILENO);
+	ft_putnbr_fd((int)db % 10, STDERR_FILENO);
 }
 
 static void	print_strategy(t_bench *bench)
