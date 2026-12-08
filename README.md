@@ -1,6 +1,7 @@
-*This project has been created as part of the 42 curriculum by jaukes, kivan-ei.*
+_This project has been created as part of the 42 curriculum by jaukes, kivan-ei._
 
 ## Description
+
 push_swap sorts a stack of integers using a limited set of operations
 and a second stack, aiming for the fewest possible moves.
 
@@ -13,11 +14,13 @@ The program only works with valid input; in all other cases, it prints
 passed as a separate argument (not as a single string).
 
 ### Operations
+
 sa, sb, ss, pa, pb, ra, rb, rr, rra, rrb, rrr.
 
 ## Instructions
 
 ### Compilation
+
 ```bash
 make        # builds bin/push_swap
 make clean  # removes object files
@@ -26,11 +29,13 @@ make re     # rebuilds everything
 ```
 
 ### Usage
+
 ```bash
 ./bin/push_swap [--algorithm] [--bench] 1 2 3 4 5
 ```
 
 Examples:
+
 ```bash
 ./bin/push_swap 3 2 5 1 4                    # adaptive (default)
 ./bin/push_swap --medium 3 2 5 1 4           # chunk sort
@@ -38,10 +43,11 @@ Examples:
 ```
 
 ### Flags
+
 Algorithm flags (at most one):
 
 | Flag         | Description                                                         |
-|--------------|---------------------------------------------------------------------|
+| ------------ | ------------------------------------------------------------------- |
 | `--simple`   | Uses bubble sort                                                    |
 | `--medium`   | Uses chunk sort                                                     |
 | `--complex`  | Uses quick sort                                                     |
@@ -52,12 +58,13 @@ Providing more than one algorithm flag results in `Error`.
 Other flags:
 
 | Flag      | Description                                                            |
-|-----------|------------------------------------------------------------------------|
+| --------- | ---------------------------------------------------------------------- |
 | `--bench` | Prints benchmark information. Can be combined with any algorithm flag. |
 
 ## Resources
 
 ### A detailed explanation and justification of the algorithms selected for this project
+
 ### Simple: bubble sort, O(n²)
 
 **How it works.** The program repeatedly passes over stack a. In each step
@@ -89,3 +96,15 @@ the largest element is always pushed first, stack a ends up sorted.
 reduces how far elements have to travel on average, which makes this
 approach much faster than bubble sort on larger inputs, while being easier
 to implement and debug than a recursive algorithm.
+
+### Complex: Quick Sort, O(n log n)
+
+Our algorithm is based on QuickSort, which uses a principle called divide and conquer.
+
+We split the numbers into two group based on the pivot – the median of the current group, one containing the numbers smaller than and equal to the pivot and one containing every number strictly greater than the pivot. We then repeat this process on each group until there is only one number left in each group, which is automatically sorted.
+
+Because we only have two stacks, we use pushes and rotations to separate the numbers. Each recursive call keeps track of how many elements it is responsible for, allowing multiple groups to share the same stack.
+
+Because pushing from one stack to another reverses their order we sort stack A in ascending order and B in descending order. This way everything ends up in the correct order when we push the numbers back.
+
+We keep doing this until all numbers are sorted in stack A and stack B is empty.
