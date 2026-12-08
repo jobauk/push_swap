@@ -101,10 +101,12 @@ to implement and debug than a recursive algorithm.
 
 Our algorithm is based on QuickSort, which uses a principle called divide and conquer.
 
-We split the numbers into two group based on the pivot – the median of the current group, one containing the numbers smaller than and equal to the pivot and one containing every number strictly greater than the pivot. We then repeat this process on each group until there is only one number left in each group, which is automatically sorted.
+**How it works.** We split the numbers into two group based on the pivot – the median of the current group, one containing the numbers smaller than and equal to the pivot and one containing every number strictly greater than the pivot. We then repeat this process on each group until there is only one number left in each group, which is automatically sorted.
 
 Because we only have two stacks, we use pushes and rotations to separate the numbers. Each recursive call keeps track of how many elements it is responsible for, allowing multiple groups to share the same stack.
 
 Because pushing from one stack to another reverses their order we sort stack A in ascending order and B in descending order. This way everything ends up in the correct order when we push the numbers back.
 
 We keep doing this until all numbers are sorted in stack A and stack B is empty.
+
+**Why this algorithm.** Being O(n log n) makes it pretty efficient for large datasets. We chose this algorithm over something like Radix because we didn't want to do what everyone else did.
